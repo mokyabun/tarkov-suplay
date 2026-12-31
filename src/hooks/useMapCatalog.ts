@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { invoke } from "@tauri-apps/api/core";
+import { invoke } from "../platform/bridge";
 import { BtrStop, MapConfig } from "../types/map";
 
 function resolveMapId(rawMapId: string, list: MapConfig[]): string {

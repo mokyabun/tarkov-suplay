@@ -21,7 +21,7 @@ import {
   isTaskAvailable,
   taskMatchesMap,
 } from "../utils/questHelpers";
-import { invoke } from "@tauri-apps/api/core";
+import { invoke } from "../platform/bridge";
 
 interface QuestPanelProps {
   maps: MapConfig[];

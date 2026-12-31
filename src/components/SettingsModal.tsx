@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { invoke } from "@tauri-apps/api/core";
+import { invoke } from "../platform/bridge";
+import { ViewerAddress } from "./ViewerAddress";
 import { open } from "@tauri-apps/plugin-dialog";
 import "./SettingsModal.css";
 import { GameMode } from "../types/quest";
@@ -299,6 +300,8 @@ export function SettingsModal({
               </button>
             </div>
           </div>
+
+          <ViewerAddress />
 
           <div className="setting-section">
             <div className="setting-label">단축키</div>

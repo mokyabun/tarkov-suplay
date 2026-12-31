@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { invoke } from "@tauri-apps/api/core";
+import { invoke, IS_VIEWER } from "./platform/bridge";
 import "./App.css";
 import { CollectorPanel } from "./components/CollectorPanel";
 import { HideoutPanel } from "./components/HideoutPanel";
@@ -10,6 +10,7 @@ import { QuestPanel } from "./components/QuestPanel";
 import { RaidHud } from "./components/RaidHud";
 import { SettingsModal } from "./components/SettingsModal";
 import { StoryPanel } from "./components/StoryPanel";
+import { ViewerStatus } from "./components/ViewerStatus";
 import { ENDING_SPECS } from "./data/storyEndings";
 import { useMapCatalog } from "./hooks/useMapCatalog";
 import { useOverlayWindow } from "./hooks/useOverlayWindow";
@@ -117,7 +118,7 @@ function App() {
     const curEnded = Boolean(raidSnapshot?.raidEnded);
     const justEnded = curEnded && !prevRaidEndedRef.current;
     prevRaidEndedRef.current = curEnded;
-    if (justEnded && questCatalog && !syncingLogs) {
+    if (justEnded && questCatalog && !syncingLogs && !IS_VIEWER) {
       syncFromLogs();
     }
   }, [raidSnapshot?.raidEnded, questCatalog, syncingLogs, syncFromLogs]);
@@ -286,6 +287,8 @@ function App() {
           </button>
         </div>
       )}
+
+      {IS_VIEWER && <ViewerStatus />}
 
       {updateInfo && !clickThrough && !compactMode && (
         <div className="update-bar" onPointerDown={(e) => e.stopPropagation()}>

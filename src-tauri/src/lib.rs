@@ -8,6 +8,7 @@ mod quests_db;
 mod screenshot_watcher;
 mod tracker;
 mod updater;
+mod web_server;
 
 use std::sync::{
     atomic::{AtomicBool, Ordering},
@@ -149,6 +150,8 @@ pub fn run() {
                 failed_shortcuts: failed_shortcuts.clone(),
             });
 
+            web_server::start(app.handle());
+
             #[cfg(desktop)]
             {
                 use tauri_plugin_global_shortcut::{
@@ -251,6 +254,7 @@ pub fn run() {
             quests_db::set_task_hidden,
             updater::check_app_update,
             updater::open_external_url,
+            web_server::get_viewer_info,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { invoke } from "@tauri-apps/api/core";
+import { invoke } from "../platform/bridge";
 import {
   CompletePrereqsResult,
   GoalConfig,
@@ -11,6 +11,7 @@ import {
   ResetQuestItemsResult,
 } from "../types/quest";
 import { formatTaskTitle } from "../utils/questHelpers";
+import { useViewerProgressSync } from "./useViewerProgressSync";
 
 const DEFAULT_PROGRESS: QuestProgress = {
   gameMode: "pve",
@@ -114,6 +115,8 @@ export function useQuests() {
       }
     };
   }, [loadCatalog]);
+
+  useViewerProgressSync(catalog?.gameMode, setProgress, loadCatalog);
 
   const saveProfile = useCallback(
     async (level: number, faction: PlayerFaction) => {

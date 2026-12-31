@@ -1,0 +1,115 @@
+/* LAN viewer (iPad / browser) only. Every rule is scoped to `.viewer` so the overlay is unaffected. */
+
+html.viewer,
+html.viewer body,
+html.viewer #root {
+  height: 100dvh;
+  background: #0d1016 !important;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+.viewer .overlay-container.edit-mode {
+  background: #0d1016;
+  border: none;
+  border-radius: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* Controls that only make sense on the PC. */
+.viewer .toolbar .tool-btn,
+.viewer .drag-grip,
+.viewer .tab-bar {
+  display: none;
+}
+
+.viewer .toolbar {
+  cursor: default;
+}
+
+/* WebKit ignores the height of a native select. 16px stops Safari from zooming in on focus. */
+.viewer .map-select {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 44px;
+  padding: 4px 36px 4px 12px;
+  font-size: 16px;
+  background: rgba(30, 36, 48, 0.9)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23d4a853' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E")
+    no-repeat right 14px center;
+}
+
+.viewer .status-bar {
+  font-size: 13px;
+}
+
+.viewer .viewer-offline {
+  padding: 8px 12px;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  color: #fecaca;
+  background: #7f1d1d;
+}
+
+.viewer .floor-bar {
+  max-height: none;
+}
+
+.viewer .floor-bar,
+.viewer .floor-bar-right,
+.viewer .hud-actions,
+.viewer .hud-filter-row,
+.viewer .map-controls {
+  gap: 8px;
+}
+
+.viewer .floor-btn,
+.viewer .filter-chip,
+.viewer .hud-feed-btn,
+.viewer .map-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 14px;
+  font-size: 15px;
+  touch-action: manipulation;
+}
+
+.viewer .cnt-pill,
+.viewer .boss-chip,
+.viewer .btr-bar,
+.viewer .filter-label,
+.viewer .feed-item,
+.viewer .feed-empty,
+.viewer .toast-item,
+.viewer .toast-time,
+.viewer .leaflet-tooltip {
+  font-size: 14px;
+}
+
+.viewer .pmc-diff-tag {
+  font-size: 12px;
+}
+
+.viewer .hud-feed-list {
+  max-height: 30dvh;
+}
+
+/* Pins are 18px; widen the area that reacts to a tap without changing how they look. */
+.viewer .ai-pin-wrapper::after,
+.viewer .quest-pin-wrapper::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+}
+
+/* The player icon is a 64px box because of its view cone; let taps reach the pins under it. */
+.viewer .player-pin-wrapper.leaflet-interactive {
+  pointer-events: none;
+}
+
+.viewer .player-pin-dot {
+  pointer-events: auto;
+}
